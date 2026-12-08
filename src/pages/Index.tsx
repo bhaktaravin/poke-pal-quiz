@@ -3,7 +3,7 @@ import { QuizCard } from '@/components/QuizCard';
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-full flex flex-col">
       <Header />
       <main className="flex-1 pb-12">
         <QuizCard />

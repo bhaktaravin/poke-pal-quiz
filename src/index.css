@@ -6,6 +6,7 @@
 
 @layer base {
   :root {
+    /* ── Original Pokémon color scheme ── */
     --background: 220 20% 10%;
     --foreground: 45 100% 95%;
 
@@ -39,7 +40,6 @@
     --success: 145 70% 45%;
     --success-foreground: 145 100% 95%;
 
-    /* Custom gradients */
     --gradient-bg: linear-gradient(135deg, hsl(220 25% 8%) 0%, hsl(240 20% 12%) 50%, hsl(220 30% 10%) 100%);
     --gradient-card: linear-gradient(145deg, hsl(220 25% 18%) 0%, hsl(220 25% 12%) 100%);
     --gradient-primary: linear-gradient(135deg, hsl(45 100% 55%) 0%, hsl(35 100% 50%) 100%);
@@ -53,6 +53,11 @@
     --sidebar-accent-foreground: 45 100% 95%;
     --sidebar-border: 220 20% 25%;
     --sidebar-ring: 45 100% 50%;
+
+    /* ── CRT bezel colors ── */
+    --crt-bezel: #1a1a2e;
+    --crt-bezel-inner: #0f0f1a;
+    --crt-screen-edge: #2a2a4a;
   }
 }
 
@@ -61,13 +66,190 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
+  /* Page background = the "room" behind the TV */
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #0a0a0f;
     font-family: 'Nunito', sans-serif;
+  }
+
+  body {
+    @apply text-foreground;
     background: var(--gradient-bg);
+    background-image:
+      linear-gradient(135deg, hsl(220 25% 8%) 0%, hsl(240 20% 12%) 50%, hsl(220 30% 10%) 100%);
+    /* push content away from the fixed bezel edges */
+    padding: 36px 128px 64px;
+    box-sizing: border-box;
     min-height: 100vh;
   }
 }
+
+/* ═══════════════════════════════════════════════
+   CRT TV BEZEL — fixed frame over the viewport
+   ═══════════════════════════════════════════════ */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  position: relative;
+}
+
+/* The TV set — fixed frame that sits over everything */
+.crt-tv {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+
+  /* Thick plastic bezel using box-shadow inset */
+  box-shadow:
+    /* LEFT bezel — 120px thick dark plastic */
+    inset 120px 0 0 0 hsl(230 25% 13%),
+    /* RIGHT bezel */
+    inset -120px 0 0 0 hsl(230 25% 13%),
+    /* TOP bezel — 32px */
+    inset 0 32px 0 0 hsl(230 25% 15%),
+    /* BOTTOM bezel — 56px */
+    inset 0 -56px 0 0 hsl(230 22% 12%);
+}
+
+/* Pokémon yellow inner border ring — sits just inside the bezel */
+.crt-tv::before {
+  content: '';
+  position: absolute;
+  inset: 28px 116px 52px;
+  border: 4px solid hsl(45 90% 42%);
+  border-radius: 8px;
+  box-shadow:
+    0 0 16px hsl(45 100% 50% / 0.5),
+    inset 0 0 20px hsl(0 0% 0% / 0.5),
+    inset 4px 4px 12px hsl(0 0% 0% / 0.4),
+    inset -4px -4px 12px hsl(0 0% 0% / 0.4);
+  pointer-events: none;
+}
+
+/* Corner screws */
+.crt-tv::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 60px 16px, hsl(220 15% 30%) 5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 60px) 16px, hsl(220 15% 30%) 5px, transparent 6px),
+    radial-gradient(circle at 60px calc(100% - 28px), hsl(220 15% 30%) 5px, transparent 6px),
+    radial-gradient(circle at calc(100% - 60px) calc(100% - 28px), hsl(220 15% 30%) 5px, transparent 6px);
+  pointer-events: none;
+}
+
+/* Scanlines over the whole screen */
+.crt-screen {
+  position: fixed;
+  inset: 32px 120px 56px;
+  pointer-events: none;
+  z-index: 9001;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.crt-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    hsl(0 0% 0% / 0.07) 3px,
+    hsl(0 0% 0% / 0.07) 4px
+  );
+  pointer-events: none;
+}
+
+/* Glass glare top-left */
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    hsl(0 0% 100% / 0.025) 0%,
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+/* Vignette — corners of the screen area */
+.crt-vignette {
+  position: fixed;
+  inset: 32px 120px 56px;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 50%, transparent 60%, hsl(220 30% 4% / 0.5) 100%);
+  pointer-events: none;
+  z-index: 9002;
+}
+
+/* Noise sweep */
+.crt-noise {
+  position: fixed;
+  left: 120px;
+  right: 120px;
+  height: 2px;
+  background: hsl(45 100% 90% / 0.06);
+  pointer-events: none;
+  z-index: 9003;
+  animation: noiseSweep 10s linear infinite;
+}
+
+/* Speaker grille dots at bottom center of bezel */
+.crt-speaker {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  pointer-events: none;
+  z-index: 9004;
+}
+.crt-speaker span {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: hsl(230 20% 22%);
+  box-shadow: inset 0 1px 2px hsl(0 0% 0% / 0.8);
+}
+
+/* Hide individual screw divs — handled by ::after now */
+.crt-screw { display: none; }
+
+/* Screen flicker on body */
+body { animation: screenFlicker 6s ease-in-out infinite; }
+
+@keyframes screenFlicker {
+  0%, 100% { opacity: 1; }
+  48%       { opacity: 1; }
+  49%       { opacity: 0.94; }
+  50%       { opacity: 1; }
+  74%       { opacity: 1; }
+  75%       { opacity: 0.97; }
+  76%       { opacity: 1; }
+}
+
+@keyframes noiseSweep {
+  0%   { top: -2px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 0.6; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════ */
 
 @layer utilities {
   .glow-primary {
@@ -103,48 +285,24 @@
 }
 
 @keyframes bounceIn {
-  0% {
-    transform: scale(0.3);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+  0%   { transform: scale(0.3); opacity: 0; }
+  50%  { transform: scale(1.05); }
+  70%  { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes shake {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  10%, 30%, 50%, 70%, 90% {
-    transform: translateX(-5px);
-  }
-  20%, 40%, 60%, 80% {
-    transform: translateX(5px);
-  }
+  0%, 100%                          { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90%           { transform: translateX(-5px); }
+  20%, 40%, 60%, 80%                { transform: translateX(5px); }
 }
 
 @keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px hsl(45 100% 50% / 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px hsl(45 100% 50% / 0.5);
-  }
+  0%, 100% { box-shadow: 0 0 20px hsl(45 100% 50% / 0.3); }
+  50%       { box-shadow: 0 0 40px hsl(45 100% 50% / 0.5); }
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
 }

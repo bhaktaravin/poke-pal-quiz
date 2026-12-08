@@ -1,24 +1,20 @@
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+// ─── YOUR Firebase config ────────────────────────────────────────────────────
+// 1. Go to https://console.firebase.google.com
+// 2. Create a new project (or use an existing one)
+// 3. Add a Web app, copy the config object below and replace these values
+// ─────────────────────────────────────────────────────────────────────────────
 const firebaseConfig = {
-  apiKey: "AIzaSyD2IKHNenXL3doHeZeuxtcSB_DSU8x3We8",
-  authDomain: "pokemon-quiz-b95e6.firebaseapp.com",
-  projectId: "pokemon-quiz-b95e6",
-  storageBucket: "pokemon-quiz-b95e6.firebasestorage.app",
-  messagingSenderId: "144233810360",
-  appId: "1:144233810360:web:70e2abe96f77029dfd274d",
-  measurementId: "G-697DFZW9BB"
+  apiKey: "AIzaSyCjhKeTmGWO8c2_qvfiJVdknmp-HF5mgNI",
+  authDomain: "pokemonquiz-8b62f.firebaseapp.com",
+  projectId: "pokemonquiz-8b62f",
+  storageBucket: "pokemonquiz-8b62f.firebasestorage.app",
+  messagingSenderId: "473235349093",
+  appId: "1:473235349093:web:6c8bf061580415ab2f308c",
+  measurementId: "G-17ZL615LNM"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 
-
-export { app, analytics };
+export { app };

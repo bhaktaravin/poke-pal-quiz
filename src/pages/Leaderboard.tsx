@@ -65,7 +65,7 @@ const Leaderboard = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-full flex flex-col">
       <Header />
       <main className="flex-1 pb-12 px-4">
         <div className="w-full max-w-2xl mx-auto">

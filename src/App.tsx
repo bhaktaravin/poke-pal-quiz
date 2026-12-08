@@ -12,16 +12,33 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <div className="crt-tv">
+        {/* Corner screws */}
+        <div className="crt-screw tl" aria-hidden="true" />
+        <div className="crt-screw tr" aria-hidden="true" />
+        <div className="crt-screw bl" aria-hidden="true" />
+        <div className="crt-screw br" aria-hidden="true" />
+
+        {/* Screen */}
+        <div className="crt-screen">
+          <div className="crt-vignette" aria-hidden="true" />
+          <div className="crt-noise" aria-hidden="true" />
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </div>
+
+        {/* Speaker grille */}
+        <div className="crt-speaker" aria-hidden="true">
+          {Array.from({ length: 11 }).map((_, i) => <span key={i} />)}
+        </div>
+      </div>
     </TooltipProvider>
   </QueryClientProvider>
 );

@@ -54,21 +54,11 @@ const formatPokemonName = (name: string): string => {
 };
 
 export const usePokemonQuiz = () => {
-  const [state, setState] = useState<QuizState>(() => {
-    // Try to load from localStorage
-    const saved = localStorage.getItem('poke-pal-quiz:player');
-    if (saved) {
-      try {
-        const loaded = JSON.parse(saved);
-        console.log('Initial state from localStorage:', loaded);
-        return loaded;
-      } catch {}
-    }
-    const initial = {
-      mode: '1p',
+  const defaultState = {
+      mode: '1p' as const,
       player1: { name: '', score: 0, streak: 0, bestStreak: 0, totalQuestions: 0, gameOver: false },
       player2: { name: '', score: 0, streak: 0, bestStreak: 0, totalQuestions: 0, gameOver: false },
-      currentPlayer: 1,
+      currentPlayer: 1 as const,
       currentPokemon: null,
       options: [],
       isLoading: true,
@@ -76,7 +66,24 @@ export const usePokemonQuiz = () => {
       selectedAnswer: null,
       isCorrect: null,
       usedPokemonIds: [],
-    };
+  };
+
+  const [state, setState] = useState<QuizState>(() => {
+    // Try to load from localStorage
+    const saved = localStorage.getItem('poke-pal-quiz:player');
+    if (saved) {
+      try {
+        const loaded = JSON.parse(saved);
+        // Validate that the saved state has the expected shape
+        if (loaded?.player1?.gameOver !== undefined && loaded?.player2?.gameOver !== undefined) {
+          console.log('Initial state from localStorage:', loaded);
+          return loaded;
+        }
+      } catch {}
+      // Clear stale/invalid saved state
+      localStorage.removeItem('poke-pal-quiz:player');
+    }
+    const initial = defaultState;
     console.log('Initial state:', initial);
     return initial;
   });
@@ -310,8 +317,7 @@ export const usePokemonQuiz = () => {
       persist(next);
       return next;
     });
-    loadNewQuestion();
-  }, [loadNewQuestion]);
+  }, []);
 
   // Set player name
   const setPlayerName = useCallback((name: string) => {

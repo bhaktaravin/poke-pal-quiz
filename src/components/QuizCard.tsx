@@ -66,9 +66,20 @@ export const QuizCard = () => {
   const gameOver = mode === '2p' ? (player1.gameOver && player2.gameOver) : player1.gameOver;
 
   // Local state for quizStarted
-  const [quizStarted, setQuizStarted] = useState(false);
+  const hasExistingSession = (() => {
+    try {
+      const saved = localStorage.getItem('poke-pal-quiz:player');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return !!(parsed?.player1?.name && parsed?.currentPokemon);
+      }
+    } catch {}
+    return false;
+  })();
+
+  const [quizStarted, setQuizStarted] = useState(hasExistingSession);
   const [feedbackMessage, setFeedbackMessage] = useState('');
-  const initialLoadDone = useRef(false);
+  const initialLoadDone = useRef(hasExistingSession);
   const prevAnsweredRef = useRef(false);
 
   useEffect(() => {
